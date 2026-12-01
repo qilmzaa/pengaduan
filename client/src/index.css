@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-surface text-navy font-sans antialiased;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: #3b6ea8;
+    color: #ffffff;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-primary {
+    @apply bg-navy text-white shadow-soft hover:bg-navy-800 focus-visible:ring-navy;
+  }
+
+  .btn-accent {
+    @apply bg-accent text-white shadow-soft hover:bg-navy-600 focus-visible:ring-accent;
+  }
+
+  .btn-outline {
+    @apply border border-navy/15 bg-white text-navy hover:border-navy/30 hover:bg-navy-50 focus-visible:ring-navy;
+  }
+
+  .btn-ghost-light {
+    @apply border border-white/30 bg-white/10 text-white backdrop-blur hover:bg-white/20 focus-visible:ring-white;
+  }
+
+  .card {
+    @apply rounded-2xl bg-white shadow-card;
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-navy/15 bg-white px-4 py-3 text-sm text-navy placeholder:text-navy/40 transition focus:border-accent focus:outline-none focus:ring-4 focus:ring-accent/10;
+  }
+
+  .label {
+    @apply mb-2 block text-sm font-semibold text-navy;
+  }
+}
+
+@layer utilities {
+  .skeleton {
+    @apply animate-shimmer rounded-lg;
+    background-image: linear-gradient(90deg, #e6eaf2 0px, #f2f5fa 40px, #e6eaf2 80px);
+    background-size: 400px 100%;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
